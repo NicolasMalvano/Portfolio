@@ -1,0 +1,66 @@
+import Styles from "../styles/ExperienceEducation.module.css";
+
+function EntryBlock({
+  period,
+  title,
+  sub,
+  desc,
+  isLast,
+}: {
+  period: string;
+  title: string;
+  sub: string;
+  desc: string;
+  isLast?: boolean;
+}) {
+  return (
+    <div className={`${Styles.entry} ${isLast ? Styles.last : ""}`}>
+      <p className={Styles.period}>{period}</p>
+      <h3 className={Styles.itemTitle}>{title}</h3>
+      <p className={Styles.itemSub}>{sub}</p>
+      <p className={Styles.itemDesc}>{desc}</p>
+    </div>
+  );
+}
+
+export default function ExperienceEducation() {
+  return (
+    <section className={Styles.section}>
+      <p className={Styles.sectionLabel}>Experiencia & Educación</p>
+
+      <div className={Styles.grid}>
+        <div>
+          <p className={Styles.colLabel}>Experiencia</p>
+          <div className={Styles.colList}>
+            <EntryBlock
+              period="Nov 2024 – Presente"
+              title="Municipalidad de Luján"
+              sub="Empleado Administrativo · Ingresos Públicos"
+              desc="Gestión administrativa de expedientes, análisis de inconsistencias contables y automatización de tareas repetitivas mediante Excel avanzado."
+              isLast
+            />
+          </div>
+        </div>
+
+        <div>
+          <p className={Styles.colLabel}>Educación</p>
+          <div className={Styles.colList}>
+            <EntryBlock
+              period="Ago 2025 – May 2026"
+              title="Henry"
+              sub="Full Stack Developer · Especialización Backend"
+              desc="Programa intensivo de desarrollo full stack con enfoque en backend: NestJS, TypeScript, PostgreSQL, APIs REST y proyectos grupales en metodología ágil."
+            />
+            <EntryBlock
+              period="Mar 2023 – Presente"
+              title="Universidad Nacional de Luján"
+              sub="Licenciatura en Sistemas de Información"
+              desc="Carrera universitaria orientada a sistemas de información, bases de datos, análisis de sistemas y fundamentos de computación."
+              isLast
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,68 @@
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+  border-top: 0.5px solid rgba(0, 0, 0, 0.1);
+}
+
+.sectionLabel {
+  font-family: 'Geist', sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  color: #aaaaaa;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 4rem;
+}
+
+.bodyText {
+  font-family: 'Geist', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  color: #6b6b6b;
+  line-height: 1.75;
+  margin: 0 0 1.25rem;
+}
+
+.highlight {
+  color: #0f0f0f;
+  font-weight: 500;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0.875rem 0;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
+  gap: 1rem;
+}
+
+.detailRow:first-child {
+  border-top: 0.5px solid rgba(0, 0, 0, 0.1);
+}
+
+.detailLabel {
+  font-family: 'Geist', sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  color: #aaaaaa;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.detailValue {
+  font-family: 'Geist', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: #0f0f0f;
+  text-align: right;
+}
