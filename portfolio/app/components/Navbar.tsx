@@ -1,7 +1,6 @@
-"use client"
+"use client";
 
 import { useState } from "react";
-import Styles from "../styles/Navbar.module.css";
 
 const navLinks = [
   { label: "Sobre mí", href: "#about" },
@@ -21,17 +20,19 @@ export default function Navbar() {
   };
 
   return (
-    <nav style={{ zIndex: 100, borderBottom: "0.5px solid rgba(0,0,0,0.1)" }}>
-      <div className={Styles.links}>
-        <span className={Styles.nico}>Nicolás Malvano</span>
+    <nav className="z-[100] border-b-[0.5px] border-white/10 bg-[#0f0f0f]">
+      <div className="flex items-center justify-between px-8 py-4">
+        <span className="font-sans text-[15px] font-medium tracking-[-0.2px] text-white">
+          Nicolás Malvano
+        </span>
 
-        <div className={Styles.desktopLinks}>
+        <div className="hidden items-center gap-8 sm:flex">
           {navLinks.map((l) => (
-              <a
+            <a
               key={l.href}
               href={l.href}
               onClick={(e) => handleNav(e, l.href)}
-              className={Styles.navLink}
+              className="font-sans text-[13px] tracking-[0.2px] text-white transition-colors duration-150 hover:text-white/60"
             >
               {l.label}
             </a>
@@ -39,24 +40,24 @@ export default function Navbar() {
         </div>
 
         <button
-          className={Styles.hamburger}
+          className="flex flex-col gap-[5px] border-none bg-none p-1 sm:hidden"
           onClick={() => setMenuOpen((v) => !v)}
           aria-label="Menu"
         >
-          <span className={Styles.hamburgerLine} />
-          <span className={Styles.hamburgerLine} />
-          <span className={Styles.hamburgerLine} />
+          <span className="block h-[0.5px] w-5 bg-white" />
+          <span className="block h-[0.5px] w-5 bg-white" />
+          <span className="block h-[0.5px] w-5 bg-white" />
         </button>
       </div>
 
       {menuOpen && (
-        <div className={Styles.mobileMenu}>
+        <div className="flex flex-col gap-4 border-t-[0.5px] border-white/10 bg-[#0f0f0f] px-8 py-4">
           {navLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
               onClick={(e) => handleNav(e, l.href)}
-              className={Styles.mobileLink}
+              className="font-sans text-sm text-body no-underline"
             >
               {l.label}
             </a>

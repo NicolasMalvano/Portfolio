@@ -17,7 +17,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es">
-      <body className={geist.variable}>{children}</body>
+      <body className={geist.className} suppressHydrationWarning>
+        <div className="nebula-bg" />
+        <div className="nebula-stars" />
+        {children}
+      </body>
     </html>
   );
 }
