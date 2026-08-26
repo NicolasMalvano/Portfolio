@@ -1,6 +1,4 @@
-'use client'
-
-import Styles from "../styles/Contact.module.css";
+"use client";
 
 const contactLinks = [
   {
@@ -10,8 +8,8 @@ const contactLinks = [
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/nicolasmalvano",
-    href: "https://linkedin.com/in/nicolasmalvano",
+    value: "linkedin.com/in/nicolás-malvano",
+    href: "https://www.linkedin.com/in/nicol%C3%A1s-malvano/",
   },
   {
     label: "GitHub",
@@ -20,38 +18,51 @@ const contactLinks = [
   },
   {
     label: "Teléfono",
-    value: "+54 9 2323 000000",
-    href: "tel:+5492323000000",
+    value: "+54 9 2323 448334",
+    href: "tel:+5492323448334",
   },
 ];
 
 export default function Contact() {
   return (
-    <section id="contact" className={Styles.section}>
-      <p className={Styles.sectionLabel}>Contacto</p>
+    <section
+      id="contact"
+      className="mx-auto max-w-[1100px] border-t-[0.5px] border-white/10 px-8 py-20"
+    >
+      <p className="mb-8 font-sans text-[11px] font-normal tracking-[1.5px] text-muted uppercase">
+        Contacto
+      </p>
 
-      <div className={Styles.grid}>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-start gap-16">
         <div>
-          <h2 className={Styles.heading}>
+          <h2 className="m-0 mb-4 font-sans text-[clamp(24px,4vw,36px)] font-medium leading-[1.2] tracking-[-1px] text-ink">
             ¿Tenés un proyecto en mente? Hablemos.
           </h2>
-          <p className={Styles.description}>
+          <p className="m-0 font-sans text-[15px] font-normal leading-[1.7] text-body">
             Estoy disponible para proyectos freelance, posiciones remotas o
             conversaciones sobre colaboraciones interesantes.
           </p>
         </div>
 
-        <div className={Styles.linkList}>
+        <div className="border-t-[0.5px] border-white/10">
           {contactLinks.map((link) => (
-            <a
+            <a 
               key={link.label}
               href={link.href}
               target={link.href.startsWith("http") ? "_blank" : undefined}
-              rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className={Styles.link}
+              rel={
+                link.href.startsWith("http")
+                  ? "noopener noreferrer"
+                  : undefined
+              }
+              className="flex items-center justify-between gap-4 border-b-[0.5px] border-white/10 py-5 no-underline transition-opacity duration-150 hover:opacity-50"
             >
-              <span className={Styles.linkLabel}>{link.label}</span>
-              <span className={Styles.linkValue}>{link.value} ↗</span>
+              <span className="whitespace-nowrap font-sans text-[11px] font-normal tracking-[1.5px] text-muted uppercase">
+                {link.label}
+              </span>
+              <span className="text-right font-sans text-sm font-normal text-ink">
+                {link.value} ↗
+              </span>
             </a>
           ))}
         </div>
